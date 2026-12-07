@@ -12,7 +12,7 @@
 
 各模块的编译、KSP 生成代码、测试和 Kover 报告使用各自的 `build/` 目录。根 Kover 报告通过项目依赖汇总 10 个库模块，示例应用不计入覆盖率。
 
-`connected*AndroidTest` 任务共用一个独占 build service，同一次 Gradle 调用中不会同时占用设备。CI 的 `connectedCheck` 也显式传入 `--no-parallel`。独立 Gradle 调用或其他项目共用同一设备时，仍需在调用外持有设备锁。
+`connected*AndroidTest` 任务共用一个独占 build service，同一次 Gradle 调用中不会同时占用设备。CI 的 `connectedCheck` 也显式传入 `--no-parallel`。同一设备上的独立 Gradle 调用和其他项目测试需要串行执行。
 
 ### 重现性能与内存对比
 
